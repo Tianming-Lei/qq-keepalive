@@ -1,0 +1,8 @@
+﻿{
+  "name": "whalelife-patches-qq-reloader",
+  "version": "1.0.0",
+  "description": "WhaleLife 启动/停止/守护/状态（QQ 私聊转发与 B 站分享卡场景）",
+  "main": "README.md",
+  "license": "MIT",
+  "scripts": {}
+}
