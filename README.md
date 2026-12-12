@@ -1,34 +1,22 @@
-﻿# WhaleLife 启动 / 停止 / 守护 / 状态（qq-reloader）
+# QQ 淇濇椿锛坬q-keepalive锛?
+WhaleLife 鐨?QQ 閫氶亾鍋跺皵浼氭帀绾匡紙NapCat / 缃戠粶 / QQ 绔鎺э級銆傛湰鑴氭湰瀹氭湡妫€鏌ユ彃浠剁姸鎬侊紝
+鍙戠幇 qq 閫氶亾涓嶆槸 active 灏遍噸杞芥彃浠舵妸閫氶亾鎷夊洖鏉ワ紝閲嶈浇鏃朵細杩炲甫閲嶅惎鎵樼鐨?NapCat銆?
+## 涓婃父涓庝緷璧?
+涓婃父 WhaleLife 涓诲簱锛歨ttps://github.com/iinukami/whalelife 锛決Q 鎻掍欢锛堝惈鎵樼 NapCat锛夛細https://github.com/iinukami/whalelife-plugin-qq
 
-无窗口启动、停止、计划任务守护（WhaleLife + 语音服务 5050）、一键状态。QQ 私聊转发与 B 站分享卡片的配套运行层。
+## 鏂囦欢
 
-## 文件清单
-
-| 文件 | 作用 |
+| 鏂囦欢 | 浣滅敤 |
 |---|---|
-| `启动.bat` | 默认直连启动（清空代理变量，防加速器退出后云端全挂） |
-| `启动-走代理.bat` | 可选：探测 127.0.0.1:36600 在监听才设 `WHALE_USE_PROXY=1` 走代理 |
-| `start-hidden.vbs` | 无窗口启动；支持 `WHALE_USE_PROXY=1`；写守护标记 |
-| `停止WhaleLife.bat` / `stop-whalelife.ps1` | WMI Terminate 停止（node/breeze 杀不掉时唯一可靠路径） |
-| `whale-watch.ps1` / `whale-watch-once.vbs` | 守护循环：探活→复探→节流→拉起；顺带管语音服务 5050 |
-| `watchdog-on.bat` / `install-watch-task.ps1` / `watch-task-elevate.ps1` | 注册每 5 分钟计划任务（需 UAC） |
-| `watchdog-off.bat` / `uninstall-watch-task.ps1` | 卸载 |
-| `status.bat` / `status.ps1` | WhaleLife / 守护 / ComfyUI / 语音 / 显存 一屏 |
+| `qq-keepalive.ps1` | 妫€鏌?`/api/status` 鐨?plugins 閲?`qq` 鐘舵€侊紱闈?active 灏?`POST /api/plugin {"id":"qq","action":"reload"}`锛涙棩蹇楀啓 `logs\qq-keepalive.log`锛堝彧璁板紓甯革紝姝ｅ父杞闈欓粯锛?|
+| `qq-keepalive-once.vbs` | 璁″垝浠诲姟鍏ュ彛锛堟瘡 5 鍒嗛挓璺戜竴娆?`-Once`锛?|
 
-## 怎么装
+## 鎬庝箞瑁?
+1. 澶嶅埗鍒?`D:\whalelife\`锛?2. 甯搁┗锛歚powershell -NoProfile -ExecutionPolicy Bypass -File D:\whalelife\qq-keepalive.ps1`锛堥粯璁?300 绉掍竴杞級锛?3. 鎴栨敞鍐岃鍒掍换鍔℃瘡 5 鍒嗛挓璺戜竴娆?`-Once`锛堝叆鍙ｇ敤 `qq-keepalive-once.vbs`锛夛紱
+4. 涓?whalelife-monitor 鐨勫畧鎶や簰琛ワ細閭ｄ釜绠¤繘绋嬶紝杩欎釜绠￠€氶亾鐘舵€併€?
+## 娉ㄦ剰
 
-直接复制到 `D:\whalelife\`（脚本里的路径默认就是 D:\whalelife）。注册守护任务需要管理员：`watchdog-on.bat`。
-
-## 编码约定（Windows 坑）
-
-- `.ps1` 含中文必须 UTF-8 **带 BOM**（PS 5.1 按 GBK 读会吞引号）
-- `.bat` / `.vbs` 一律 ASCII + CRLF（火绒会删含 MSXML 的 VBS）
-
-## 仓库结构
-
-- `main`：实现文件
-- `zip`：打包压缩件
-
+- 閲嶈浇 qq 鎻掍欢浼氳褰撳墠 QQ 浼氳瘽閲嶅缓锛屾鍦ㄨ繘琛岀殑瀵硅瘽杞涓嶅彈褰卞搷锛?- 鑻ラ绻佽Е鍙?not active"锛屽厛鐪?NapCat 鏃ュ織锛屾槸缃戠粶/椋庢帶灏卞埆鏃犻檺閲嶈浇锛屽姞鎸囨暟閫€閬裤€?
 ## License
 
 MIT
