@@ -1,34 +1,29 @@
-﻿# WhaleLife 启动 / 停止 / 守护 / 状态（qq-reloader）
+# QQ 连接保活
 
-无窗口启动、停止、计划任务守护（WhaleLife + 语音服务 5050）、一键状态。QQ 私聊转发与 B 站分享卡片的配套运行层。
+单独运行的 Windows 脚本，依赖已启用的 [QQ 插件](https://github.com/iinukami/whalelife-plugin-qq)。仅连接本机 127.0.0.1。控制台设置了密码时，通过运行进程的 WHALE_CONSOLE_PASSWORD 环境变量提供。不要写入仓库、命令行参数或日志。
 
-## 文件清单
+- .\qq-keepalive.ps1 -CheckOnly 检查状态，不重载、不写入状态文件。
+- .\qq-keepalive.ps1 -Once 检查一次。也可用 qq-keepalive-once.vbs 隐藏窗口执行一次。计划任务建议每 5 分钟运行，安装器不会创建任务。
+- 不传开关则循环运行。仅对持续 disconnected 或插件失败执行重载，至少间隔 25 秒确认两次。默认重载冷却 900 秒。禁用、缺失、停止、连接中、未知状态或登录失败不会触发重载。重载可能重启托管的 NapCat。
+- 日志及各端口的状态文件位于脚本旁的 logs 目录。出现 request-error 时检查控制台凭据和服务状态。
 
-| 文件 | 作用 |
+## 安装与恢复
+
+2026.12.20 社区修改版，源自 [WhaleLife](https://github.com/iinukami/whalelife)。请保留许可与来源说明。对照版本为 core 0.1.16、gallery 0.1.4、vision 0.5.0、QQ 0.26.0、群聊 0.6.10、Studio 0.2.26。其他版本先手工合并。旧版本可在 before-20261220 标签查看。
+
+下载本仓库 main 或 zip 分支内的模块压缩包，完整解压。在目录中打开 Windows PowerShell。先预检，再停止受影响的程序并应用。默认目录为 D:\whalelife 和 D:\ComfyUI。可用 -Root 和 -ComfyRoot 指定目标，启动器内置路径需另行核对。
+
+```powershell
+.\apply.ps1 -DryRun
+.\apply.ps1
+.\verify.ps1
+```
+
+manifest.json 列出源文件、安装位置和已知版本哈希。发现未知版本会停止，不要绕过检查。脚本会备份改动文件到鲸鱼根目录下的 backups 并输出路径。需要回滚时先停止相关程序，再运行 .\apply.ps1 -Restore '对应备份目录'。多模块按安装逆序恢复。校验只能检查一致性，不能证明文件来源。安装后重新启动对应进程。
+
+## 对应文件
+
+| 仓库文件 | 安装位置 |
 |---|---|
-| `启动.bat` | 默认直连启动（清空代理变量，防加速器退出后云端全挂） |
-| `启动-走代理.bat` | 可选：探测 127.0.0.1:36600 在监听才设 `WHALE_USE_PROXY=1` 走代理 |
-| `start-hidden.vbs` | 无窗口启动；支持 `WHALE_USE_PROXY=1`；写守护标记 |
-| `停止WhaleLife.bat` / `stop-whalelife.ps1` | WMI Terminate 停止（node/breeze 杀不掉时唯一可靠路径） |
-| `whale-watch.ps1` / `whale-watch-once.vbs` | 守护循环：探活→复探→节流→拉起；顺带管语音服务 5050 |
-| `watchdog-on.bat` / `install-watch-task.ps1` / `watch-task-elevate.ps1` | 注册每 5 分钟计划任务（需 UAC） |
-| `watchdog-off.bat` / `uninstall-watch-task.ps1` | 卸载 |
-| `status.bat` / `status.ps1` | WhaleLife / 守护 / ComfyUI / 语音 / 显存 一屏 |
-
-## 怎么装
-
-直接复制到 `D:\whalelife\`（脚本里的路径默认就是 D:\whalelife）。注册守护任务需要管理员：`watchdog-on.bat`。
-
-## 编码约定（Windows 坑）
-
-- `.ps1` 含中文必须 UTF-8 **带 BOM**（PS 5.1 按 GBK 读会吞引号）
-- `.bat` / `.vbs` 一律 ASCII + CRLF（火绒会删含 MSXML 的 VBS）
-
-## 仓库结构
-
-- `main`：实现文件
-- `zip`：打包压缩件
-
-## License
-
-MIT
+| qq-keepalive-once.vbs | qq-keepalive-once.vbs |
+| qq-keepalive.ps1 | qq-keepalive.ps1 |
