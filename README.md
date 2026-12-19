@@ -1,22 +1,29 @@
-# QQ 淇濇椿锛坬q-keepalive锛?
-WhaleLife 鐨?QQ 閫氶亾鍋跺皵浼氭帀绾匡紙NapCat / 缃戠粶 / QQ 绔鎺э級銆傛湰鑴氭湰瀹氭湡妫€鏌ユ彃浠剁姸鎬侊紝
-鍙戠幇 qq 閫氶亾涓嶆槸 active 灏遍噸杞芥彃浠舵妸閫氶亾鎷夊洖鏉ワ紝閲嶈浇鏃朵細杩炲甫閲嶅惎鎵樼鐨?NapCat銆?
-## 涓婃父涓庝緷璧?
-涓婃父 WhaleLife 涓诲簱锛歨ttps://github.com/iinukami/whalelife 锛決Q 鎻掍欢锛堝惈鎵樼 NapCat锛夛細https://github.com/iinukami/whalelife-plugin-qq
+# QQ 连接保活
 
-## 鏂囦欢
+单独运行的 Windows 脚本，依赖已启用的 [QQ 插件](https://github.com/iinukami/whalelife-plugin-qq)。仅连接本机 127.0.0.1。控制台设置了密码时，通过运行进程的 WHALE_CONSOLE_PASSWORD 环境变量提供。不要写入仓库、命令行参数或日志。
 
-| 鏂囦欢 | 浣滅敤 |
+- .\qq-keepalive.ps1 -CheckOnly 检查状态，不重载、不写入状态文件。
+- .\qq-keepalive.ps1 -Once 检查一次。也可用 qq-keepalive-once.vbs 隐藏窗口执行一次。计划任务建议每 5 分钟运行，安装器不会创建任务。
+- 不传开关则循环运行。仅对持续 disconnected 或插件失败执行重载，至少间隔 25 秒确认两次。默认重载冷却 900 秒。禁用、缺失、停止、连接中、未知状态或登录失败不会触发重载。重载可能重启托管的 NapCat。
+- 日志及各端口的状态文件位于脚本旁的 logs 目录。出现 request-error 时检查控制台凭据和服务状态。
+
+## 安装与恢复
+
+2026.12.20 社区修改版，源自 [WhaleLife](https://github.com/iinukami/whalelife)。请保留许可与来源说明。对照版本为 core 0.1.16、gallery 0.1.4、vision 0.5.0、QQ 0.26.0、群聊 0.6.10、Studio 0.2.26。其他版本先手工合并。旧版本可在 before-20261220 标签查看。
+
+下载本仓库 main 或 zip 分支内的模块压缩包，完整解压。在目录中打开 Windows PowerShell。先预检，再停止受影响的程序并应用。默认目录为 D:\whalelife 和 D:\ComfyUI。可用 -Root 和 -ComfyRoot 指定目标，启动器内置路径需另行核对。
+
+```powershell
+.\apply.ps1 -DryRun
+.\apply.ps1
+.\verify.ps1
+```
+
+manifest.json 列出源文件、安装位置和已知版本哈希。发现未知版本会停止，不要绕过检查。脚本会备份改动文件到鲸鱼根目录下的 backups 并输出路径。需要回滚时先停止相关程序，再运行 .\apply.ps1 -Restore '对应备份目录'。多模块按安装逆序恢复。校验只能检查一致性，不能证明文件来源。安装后重新启动对应进程。
+
+## 对应文件
+
+| 仓库文件 | 安装位置 |
 |---|---|
-| `qq-keepalive.ps1` | 妫€鏌?`/api/status` 鐨?plugins 閲?`qq` 鐘舵€侊紱闈?active 灏?`POST /api/plugin {"id":"qq","action":"reload"}`锛涙棩蹇楀啓 `logs\qq-keepalive.log`锛堝彧璁板紓甯革紝姝ｅ父杞闈欓粯锛?|
-| `qq-keepalive-once.vbs` | 璁″垝浠诲姟鍏ュ彛锛堟瘡 5 鍒嗛挓璺戜竴娆?`-Once`锛?|
-
-## 鎬庝箞瑁?
-1. 澶嶅埗鍒?`D:\whalelife\`锛?2. 甯搁┗锛歚powershell -NoProfile -ExecutionPolicy Bypass -File D:\whalelife\qq-keepalive.ps1`锛堥粯璁?300 绉掍竴杞級锛?3. 鎴栨敞鍐岃鍒掍换鍔℃瘡 5 鍒嗛挓璺戜竴娆?`-Once`锛堝叆鍙ｇ敤 `qq-keepalive-once.vbs`锛夛紱
-4. 涓?whalelife-monitor 鐨勫畧鎶や簰琛ワ細閭ｄ釜绠¤繘绋嬶紝杩欎釜绠￠€氶亾鐘舵€併€?
-## 娉ㄦ剰
-
-- 閲嶈浇 qq 鎻掍欢浼氳褰撳墠 QQ 浼氳瘽閲嶅缓锛屾鍦ㄨ繘琛岀殑瀵硅瘽杞涓嶅彈褰卞搷锛?- 鑻ラ绻佽Е鍙?not active"锛屽厛鐪?NapCat 鏃ュ織锛屾槸缃戠粶/椋庢帶灏卞埆鏃犻檺閲嶈浇锛屽姞鎸囨暟閫€閬裤€?
-## License
-
-MIT
+| qq-keepalive-once.vbs | qq-keepalive-once.vbs |
+| qq-keepalive.ps1 | qq-keepalive.ps1 |
