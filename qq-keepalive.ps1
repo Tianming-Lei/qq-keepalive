@@ -23,8 +23,9 @@ function Check-QQ {
   $status='disabled-or-missing'
   if($q -and $q.enabled -eq $true){
    if($q.status -eq 'active'){
-    $connection=(Invoke-RestMethod @web -Uri "$BaseUrl/plugins/qq/config").status.state
-    $status=if($connection -in 'online','disconnected','connecting','stopped'){$connection}else{'unknown'}
+    $detail=Invoke-RestMethod @web -Uri "$BaseUrl/plugins/qq/config"
+    $connection=$detail.status.state
+    $status=if($detail.config.enabled -eq $false){"disabled-or-missing"}elseif($connection -in 'online','disconnected','connecting','stopped'){$connection}else{'unknown'}
    }elseif($q.status -in 'error','failed'){$status='failed'}else{$status='inactive'}
   }
   if($CheckOnly){return $status}
