@@ -1,9 +1,18 @@
 # QQ 连接保活
 
+## 2026.12.20.2 更新与卸载
+
+安装后请保留本目录和鲸鱼 backups 下的安装记录。双击本包的 **卸载补丁.bat**，按编号选择匹配的安装记录，输入大写 YES 确认。自定义目录使用 PowerShell 运行 `.\remove-module.ps1 -Root '鲸鱼目录' -ComfyRoot 'ComfyUI目录'`。先关闭对应程序和守护任务，保留脚本供校验。多个包共享文件时按安装的逆序恢复。恢复前会再次备份，发现未知修改即停止。合集按整次安装还原。没有安装记录时不能自动还原手工覆盖的文件。
+
+### QQ 连接管理
+
+使用相同版本的 whalelife-monitor 配合 QQ保活管理.bat。选择 2 启用共享巡检，1 暂停，3 卸载 QQ 保活并备份。共享巡检在断线约 27 秒后复查，重载约 20 秒后再确认。暂停开关仅控制共享入口，先前手工添加的独立任务或循环需要另行关闭。切勿公开配置、日志或备份。
+
+
 单独运行的 Windows 脚本，依赖已启用的 [QQ 插件](https://github.com/iinukami/whalelife-plugin-qq)。仅连接本机 127.0.0.1。控制台设置了密码时，通过运行进程的 WHALE_CONSOLE_PASSWORD 环境变量提供。不要写入仓库、命令行参数或日志。
 
 - .\qq-keepalive.ps1 -CheckOnly 检查状态，不重载、不写入状态文件。
-- .\qq-keepalive.ps1 -Once 检查一次。也可用 qq-keepalive-once.vbs 隐藏窗口执行一次。计划任务建议每 5 分钟运行，安装器不会创建任务。
+- .\qq-keepalive.ps1 -Once 检查一次。也可用 qq-keepalive-once.vbs 隐藏窗口执行一次。独立部署时建议每 5 分钟运行，安装器不会创建任务。
 - 不传开关则循环运行。仅对持续 disconnected 或插件失败执行重载，至少间隔 25 秒确认两次。默认重载冷却 900 秒。禁用、缺失、停止、连接中、未知状态或登录失败不会触发重载。重载可能重启托管的 NapCat。
 - 日志及各端口的状态文件位于脚本旁的 logs 目录。出现 request-error 时检查控制台凭据和服务状态。
 
@@ -29,3 +38,5 @@ manifest.json 列出源文件、安装位置和已知版本哈希。发现未知
 |---|---|
 | qq-keepalive-once.vbs | qq-keepalive-once.vbs |
 | qq-keepalive.ps1 | qq-keepalive.ps1 |
+| QQ保活管理.bat | QQ保活管理.bat |
+| qq-keepalive-manager.ps1 | qq-keepalive-manager.ps1 |
