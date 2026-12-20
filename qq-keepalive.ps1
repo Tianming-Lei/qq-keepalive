@@ -1,8 +1,8 @@
-param(
+﻿param(
  [ValidatePattern('^http://127\.0\.0\.1:[0-9]{1,5}$')][string]$BaseUrl='http://127.0.0.1:9270',
  [ValidateRange(30,86400)][int]$IntervalSeconds=300,
  [ValidateRange(60,86400)][int]$CooldownSeconds=900,
- [switch]$Once,[switch]$CheckOnly
+ [switch]$Shared,[switch]$Once,[switch]$CheckOnly
 )
 $ErrorActionPreference='Stop'
 $dir=Join-Path $PSScriptRoot 'logs'
@@ -16,7 +16,12 @@ function Check-QQ {
   if(!$held){return 'busy'}
   $session=New-Object Microsoft.PowerShell.Commands.WebRequestSession
   $web=@{WebSession=$session;TimeoutSec=10;MaximumRedirection=0;ErrorAction='Stop';UseBasicParsing=$true}
-  $json=@{password=[string]$env:WHALE_CONSOLE_PASSWORD}|ConvertTo-Json -Compress
+  $password=[string]$env:WHALE_CONSOLE_PASSWORD
+  if($Shared){
+   if(!$Once -or $BaseUrl -ne 'http://127.0.0.1:9270'){throw 'invalid shared mode'}
+   $password=[string](Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $PSScriptRoot 'config\config.json')|ConvertFrom-Json).web.password
+  }
+  $json=@{password=$password}|ConvertTo-Json -Compress
   $login=Invoke-RestMethod @web -Uri "$BaseUrl/api/login" -Method POST -Body ([Text.Encoding]::UTF8.GetBytes($json)) -ContentType 'application/json'
   if(!$login.ok){throw 'login failed'}
   $q=(Invoke-RestMethod @web -Uri "$BaseUrl/api/status").plugins | Where-Object {$_.id -eq 'qq'} | Select-Object -First 1
@@ -25,7 +30,7 @@ function Check-QQ {
    if($q.status -eq 'active'){
     $detail=Invoke-RestMethod @web -Uri "$BaseUrl/plugins/qq/config"
     $connection=$detail.status.state
-    $status=if($detail.config.enabled -eq $false){"disabled-or-missing"}elseif($connection -in 'online','disconnected','connecting','stopped'){$connection}else{'unknown'}
+    $status=if($detail.config.enabled -eq $false){"disabled-or-missing"}elseif($connection -in 'online','disconnected','connecting','stopped','starting','preparing','waiting_login'){$connection}else{'unknown'}
    }elseif($q.status -in 'error','failed'){$status='failed'}else{$status='inactive'}
   }
   if($CheckOnly){return $status}
@@ -39,6 +44,7 @@ function Check-QQ {
   }
   $bad=$status -in 'failed','disconnected'
   $ready=$bad -and $seen -gt 0 -and ($now-$seen) -ge 25 -and ($now-$seen) -le (2*$IntervalSeconds+30) -and ($now-$last) -ge $CooldownSeconds
+  if($ready -and $Shared -and (!(Test-Path -LiteralPath (Join-Path $dir 'whale-watch.enabled')) -or !(Test-Path -LiteralPath (Join-Path $dir 'qq-keepalive.enabled')))){return 'off'}
   if($ready){$last=$now;$seen=0L}elseif(!$bad){$seen=0L}elseif(!$seen -or $now-$seen -gt (2*$IntervalSeconds+30)){$seen=$now}
   @{status=$status;last=$last;seen=$seen}|ConvertTo-Json -Compress|Set-Content -LiteralPath $stateFile -Encoding ASCII
   if($ready){

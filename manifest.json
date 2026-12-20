@@ -1,6 +1,6 @@
 {
   "module": "qq-keepalive",
-  "version": "2026.12.20",
+  "version": "2026.12.20.2",
   "files": [
     {
       "source": "qq-keepalive-once.vbs",
@@ -17,8 +17,9 @@
     {
       "source": "qq-keepalive.ps1",
       "path": "qq-keepalive.ps1",
-      "sha256": "9db871306927a1b8db7743847f36f6574f78c2713516e5df651561edeee64394",
+      "sha256": "62a4cfb18ff191f76e88587cb533ce6188c2025624633abdc9d281479c38090a",
       "accept": [
+        "62a4cfb18ff191f76e88587cb533ce6188c2025624633abdc9d281479c38090a",
         "9db871306927a1b8db7743847f36f6574f78c2713516e5df651561edeee64394",
         "992e33df555c0f7c4ab7cdeada69c174fd51384ec2641bc81c0542664123230f",
         "6e3f82c4f291178191e3517dab4986945ef2224922cd99e6cfa9eca35ad24244",
@@ -26,6 +27,27 @@
         "c949c00babd8d40082ca890f2d64ed9c05e510b0a2fafe9095ea3330f8a21d5f"
       ],
       "create": true
+    },
+    {
+      "source": "QQ保活管理.bat",
+      "path": "QQ保活管理.bat",
+      "accept": [
+        "1e80197eb1a81ec2f2dd1de2e2aa08f0465ba700ca728f4f9733384e5c16ece6"
+      ],
+      "create": true,
+      "sha256": "1e80197eb1a81ec2f2dd1de2e2aa08f0465ba700ca728f4f9733384e5c16ece6"
+    },
+    {
+      "source": "qq-keepalive-manager.ps1",
+      "path": "qq-keepalive-manager.ps1",
+      "accept": [
+        "1d055244963c8089a8e8351bbe89420d853205b6c8f226cb56f0c636d2fc9435",
+        "1c8bdcbf177f742b182357d94cc87bc3fee81e7867cb3d6045a8f7a9e2f4eb03",
+        "b8c8379fd7c07a7746fe9bfa2066f56376e70a2e02c7be2fd6c2c563eb6391bb",
+        "09fa9619e6d34335da45a39bb7df176ef754fd90b19ede6b5de2e319f5c8944c"
+      ],
+      "create": true,
+      "sha256": "1d055244963c8089a8e8351bbe89420d853205b6c8f226cb56f0c636d2fc9435"
     }
   ]
 }
