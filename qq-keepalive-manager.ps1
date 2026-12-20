@@ -22,7 +22,7 @@ if($Action -eq 'Menu'){
   default {return}
  }
 }
-if($Action -eq 'Remove' -and (Test-Path -LiteralPath (Join-Path $root 'remove-watch.ps1')) -and !(Test-Path -LiteralPath (Join-Path $root 'watch-modules.mjs')) -and !(Test-Path -LiteralPath (Join-Path $root 'watch-host.ps1')) -and !(Test-Path -LiteralPath (Join-Path $root 'watch-edge.ps1'))){
+if($Action -eq 'Remove' -and (Test-Path -LiteralPath (Join-Path $root 'remove-watch.ps1')) -and !(Test-Path -LiteralPath (Join-Path $root 'watch-ollama.ps1')) -and !(Test-Path -LiteralPath (Join-Path $root 'watch-modules.mjs')) -and !(Test-Path -LiteralPath (Join-Path $root 'watch-host.ps1')) -and !(Test-Path -LiteralPath (Join-Path $root 'watch-edge.ps1'))){
  Write-Host 'QQ 是共享任务最后一项，请在统一卸载菜单选择 3。'
  & (Join-Path $root 'remove-watch.ps1')
  return

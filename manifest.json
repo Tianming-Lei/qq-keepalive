@@ -1,6 +1,6 @@
 {
   "module": "qq-keepalive",
-  "version": "2026.12.20.2",
+  "version": "2026.12.20.6",
   "files": [
     {
       "source": "qq-keepalive-once.vbs",
@@ -41,13 +41,15 @@
       "source": "qq-keepalive-manager.ps1",
       "path": "qq-keepalive-manager.ps1",
       "accept": [
-        "1d055244963c8089a8e8351bbe89420d853205b6c8f226cb56f0c636d2fc9435",
+        "09fa9619e6d34335da45a39bb7df176ef754fd90b19ede6b5de2e319f5c8944c",
         "1c8bdcbf177f742b182357d94cc87bc3fee81e7867cb3d6045a8f7a9e2f4eb03",
-        "b8c8379fd7c07a7746fe9bfa2066f56376e70a2e02c7be2fd6c2c563eb6391bb",
-        "09fa9619e6d34335da45a39bb7df176ef754fd90b19ede6b5de2e319f5c8944c"
+        "1d055244963c8089a8e8351bbe89420d853205b6c8f226cb56f0c636d2fc9435",
+        "31412ec2f845ad71e621c4f53733c23aa1b5365021401f5604e543f648949817",
+        "9b4066ce3d4914716b10233de0cec2bf9d963f6c8c5b882c5f36229ece7ee985",
+        "b8c8379fd7c07a7746fe9bfa2066f56376e70a2e02c7be2fd6c2c563eb6391bb"
       ],
       "create": true,
-      "sha256": "1d055244963c8089a8e8351bbe89420d853205b6c8f226cb56f0c636d2fc9435"
+      "sha256": "31412ec2f845ad71e621c4f53733c23aa1b5365021401f5604e543f648949817"
     }
   ]
 }
